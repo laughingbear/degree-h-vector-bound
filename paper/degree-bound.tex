@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\calF}{\mathcal F}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\conv}{conv}
+
+\title[An $h$-vector bound for the degree]{An $h$-vector bound for the degree of vertex maps of simplicial polytopes,\\ in every dimension}
+\author{Laughing Bear}
+\address{Independent researcher. ORCID: 0009-0000-5554-3174}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 14P25; Secondary 55M25, 52B05, 52B11, 57S12}
+\keywords{topological degree, fewnomial systems, simplicial polytope, $h$-vector, multi-fan, linear complementarity}
+\hypersetup{pdftitle={An h-vector bound for the degree of vertex maps of simplicial polytopes, in every dimension},
+ pdfauthor={Laughing Bear}, pdfkeywords={topological degree, fewnomial systems, simplicial polytope, h-vector}}
+
+\begin{document}
+
+\begin{abstract}
+Assign to the vertices of a simplicial convex $n$-polytope $P$ vectors of $\R^n$ in general position and extend linearly over each facet. We prove that the degree $D$ of the resulting map from $\partial P$ to the sphere satisfies $2^n|D|\le\sum_k h_k(P)\binom nk\le f\binom n{\lfloor n/2\rfloor}$, where $(h_k)$ is the $h$-vector and $f$ the number of facets. Consequently the largest possible ratio of $|D|$ to the maximum number of facets tends to $0$ as $n\to\infty$. Through F.~Bihan's reduction this bounds the topological degree of real fewnomial maps in every number of variables. The bound is attained for $n=2$ and $n=3$. The proof is elementary. The inequality with $f\binom n{\lfloor n/2\rfloor}$ and the limit have been verified in Lean.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $P\subset\R^n$, $n\ge2$, be a simplicial convex polytope with the origin in its interior, with vertices $x_1,\dots,x_V$ and facet set $\calF$, $f=|\calF|$. A facet is regarded as a set of $n$ vertex indices. Let $y_1,\dots,y_V\in\R^n$ be vectors of which every $n$ are linearly independent. For a facet $F$ let $X_F,Y_F$ be the matrices with columns $x_i$, $y_i$ $(i\in F)$, taken in increasing order of $i$. The map $\partial P\to S^{n-1}$ given on the facet $F$ by $p\mapsto Y_FX_F^{-1}p/\lVert Y_FX_F^{-1}p\rVert$ is well defined and continuous. Its degree is
+\begin{equation}\label{eq:degree}
+ D=\sum_{F\in\calF:\ u\in\operatorname{cone}Y_F}\chi_F,\qquad \chi_F=\sgn\det X_F\cdot\sgn\det Y_F,
+\end{equation}
+where $u$ is any vector outside all hyperplanes spanned by $\{y_i:i\in R\}$, for $R$ a ridge of $\partial P$. (If only some $n$-tuples outside the facets are dependent, a small change of the $y_i$ does not change $D$, so the bounds below still hold.)
+
+Placing the origin inside $P$ loses nothing, since translating $P$ does not change the map up to a reparametrisation of $\partial P$. Let $h_0,\dots,h_n$ be the $h$-vector of $P$.
+
+\begin{theorem}\label{thm:main}
+In this situation
+\[
+ 2^n|D|\ \le\ \sum_{k=0}^n h_k\binom nk\ \le\ f\binom n{\lfloor n/2\rfloor}.
+\]
+\end{theorem}
+
+Let $M(n,V)$ be the number of facets of the cyclic polytope $C(V,n)$, the largest number of facets of an $n$-polytope with $V$ vertices \cite{McMullen}, and put
+\[
+ s_n=\limsup_{V\to\infty}\ \max\frac{|D|}{M(n,V)},
+\]
+the maximum being over all $P$ with $V$ vertices and all $y$.
+
+\begin{corollary}\label{cor:share}
+$\displaystyle 0\le s_n\le 2^{-n}\binom n{\lfloor n/2\rfloor}\sim\sqrt{\frac{2}{\pi n}}$. In particular $s_n\to0$.
+\end{corollary}
+
+Since $h_k(P)\le h_k(C(V,n))=\binom{V-n+k-1}{k}$ for $k\le n/2$, with $h_{n-k}=h_k$ \cite{McMullen}, Theorem~\ref{thm:main} also gives a bound that depends only on $n$ and the number of vertices:
+\begin{equation}\label{eq:B}
+ |D|\ \le\ B(n,V):=2^{-n}\sum_{k=0}^n h_k(C(V,n))\binom nk .
+\end{equation}
+
+\subsection*{Fewnomial maps}
+F.~Bihan \cite{BihanMaps,BihanRule} studies maps $F(x)=\sum_{i=1}^N C_ix^{a_i}$ from the positive orthant $\R^n_{>0}$ to $\R^n$ with $N=n+k+1$ monomials, under the genericity condition that all maximal minors of the coefficient matrix, and of the matrix with columns $(1,a_i)$, are nonzero. He shows that $\deg F$ is the degree \eqref{eq:degree} of the map which sends the vertex $a_i$ of the (simplicial) Newton polytope to $C_i$ \cite[Theorems A and C, Lemma 3.1]{BihanMaps}. Only the monomials whose exponents are vertices matter, so $V\le N$, and the polytope may be translated to contain the origin.
+
+\begin{corollary}\label{cor:few}
+For every such map, $|\deg F|\le B(n,N)\le 2^{-n}\binom n{\lfloor n/2\rfloor}M(n,N)$.
+\end{corollary}
+
+This uses that $B(n,V)$ increases with $V$. For $k\ge2$, by the duality $n\leftrightarrow k$ of \cite{BihanRule}, one may take the smaller of the bounds for $n$ and for $k$. For $n,k\ge2$ Bihan proved $|\deg F|<\frac12\min(M(n,N),M(k,N))$ \cite{BihanRule}.
+
+\subsection*{Comparison with earlier bounds}
+\begin{itemize}
+\item $n=2$: $h=(1,V-2,1)$ and Theorem~\ref{thm:main} reads $|D|\le\lfloor (V-1)/2\rfloor$, which is attained.
+\item $n=3$: $h=(1,V-3,V-3,1)$ and the bound is $|D|\le\lfloor(3V-8)/4\rfloor$. This is the exact maximum \cite{Bear34} (see also \cite{Levinstein} for the upper bound). So $s_2=\frac12$ and $s_3=\frac38$.
+\item $n=4$: if $m$ pairs of vertices are not adjacent, the bound reads $16|D|\le 3V^2-13V+6-6m$. For neighbourly polytopes ($m=0$) it is of order $3V^2/16$, weaker than the asymptotically exact value $(\frac18+o(1))V^2$ of the maximum over all polytopes \cite{BearEighth}. Thus $s_4=\frac14$, against $\frac38$ here. For polytopes with many non-adjacent pairs it can be smaller than the bound $12|D|\le 2V^2-7V-m$ of \cite{BearEdge} (stated there for $V\ge7$).
+\item $n=5$: with $m$ as above, Theorem~\ref{thm:main} reads $16|D|\le 5V^2-40V+76-10m$. This sharpens \cite[Theorem B]{BearAll}, where $5m$ is subtracted.
+\item $n\ge5$: for vertex maps of all triangulated spheres, \cite{BearAll} gives $|D|<\kappa_n f$ with $\kappa_n=\frac38-\frac1{8(2\lfloor n/2\rfloor-1)}\to\frac38$. For polytopes and $n\ge5$ the constant $2^{-n}\binom n{\lfloor n/2\rfloor}$ is smaller, and it tends to $0$.
+\end{itemize}
+
+\subsection*{Linear complementarity}
+If $P$ is the cross-polytope, \eqref{eq:degree} is the degree of a linear complementarity map \cite{CPS}. Here $h_k=\binom nk$, so Theorem~\ref{thm:main} gives
+\[
+ |\deg|\ \le\ 2^{-n}\binom{2n}{n}\sim\frac{2^n}{\sqrt{\pi n}} .
+\]
+W.~D.~Morris Jr.\ \cite{Morris} constructed degrees $\binom{n-1}{\lfloor (n-1)/2\rfloor}$ and conjectured this to be the maximum; see \cite[Section 6.8]{CPS}. The bound above is larger than the conjectured value by a factor tending to $\sqrt2$, so it determines the order of growth, which to our knowledge was open \cite{Stewart}. For $4\le n\le 8$ the earlier bound $3\cdot 2^{n-4}$ \cite[Section 6.8]{CPS} is better.
+
+\subsection*{Related work}
+The signed count \eqref{eq:degree} is the degree (Todd genus) of a multi-fan in the sense of Hattori and Masuda \cite{HM}, and for unimodular vectors it is the Todd genus of a quasitoric manifold \cite{Panov,BP}. Theorem~\ref{thm:main} is close to known results of toric topology: as explained in Section~\ref{sec:toric}, it can be derived from a signature formula and the Betti numbers of quasitoric orbifolds. We have not found the inequality stated in the literature. MathSciNet and zbMATH were not searched, and we could not read \cite{Morris}. The proof below is elementary and self-contained.
+
+\section{The proof}
+
+Choose $u$ as after \eqref{eq:degree}. For $v\in\R^n$ and $F\in\calF$ let $\lambda^F(v)\in\R^V$ be equal to $Y_F^{-1}v$ on $F$ and zero off $F$, and put $\sigma^F_i=\sgn\lambda^F_i(u)$ for $i\in F$. A \emph{face} is a subset of a facet, including the empty set. For a face $A$ let $d_A=n-|A|$, let $\calF_A$ be the set of facets containing $A$, and for even $d_A$ set
+\[
+ S_A=\sum_{F\in\calF_A}\chi_F\prod_{i\in F\setminus A}\sigma^F_i .
+\]
+
+\subsection{The degree as a sum over faces}
+\begin{lemma}\label{lem:expand}
+$\displaystyle\sum_{A:\ d_A\text{ even}}S_A=2^nD$.
+\end{lemma}
+\begin{proof}
+For a fixed facet $F$ the sets $F\setminus A$ with $d_A$ even are the subsets of $F$ of even size, and
+\[
+ \sum_{B\subseteq F,\ |B|\text{ even}}\ \prod_{i\in B}\sigma^F_i=\tfrac12\Big(\prod_{i\in F}(1+\sigma^F_i)+\prod_{i\in F}(1-\sigma^F_i)\Big).
+\]
+This is $2^{n-1}$ if all $\sigma^F_i$ are equal and $0$ otherwise. The facets with all signs $+1$ contribute $D$ to $\sum\chi_F$. The facets with all signs $-1$ are those with $-u\in\operatorname{cone}Y_F$; their sum is the degree evaluated at $-u$, which again equals $D$.
+\end{proof}
+
+\subsection{Cancellation}
+Fix a face $A$ with $d_A=2m>0$, and for $F\in\calF_A$ put
+\[
+ w_F(v)=\frac{\sgn\det X_F}{\det Y_F\,\prod_{i\in F\setminus A}\lambda^F_i(v)} .
+\]
+The sign of $w_F(u)$ is the summand of $S_A$ indexed by $F$.
+
+\begin{lemma}\label{lem:cancel}
+For every polynomial $p$ in $V$ variables of degree less than $2m$,
+\[
+ \sum_{F\in\calF_A}w_F(v)\,p(\lambda^F(v))=0
+\]
+as a rational function of $v$.
+\end{lemma}
+\begin{proof}
+It suffices to treat homogeneous $p$. Each $\lambda^F_i$ is a nonzero linear form in $v$, vanishing on the span of $\{y_l:l\in F\setminus\{i\}\}$. So the only possible poles lie on the spans $H_R$ of the vectors of the ridges $R$ with $A\subseteq R$. Different ridges have different spans, because two ridges contain at least $n$ vertices between them. Hence each pole is simple, and only the two facets containing $R$ contribute to it.
+
+Let $F=R\cup\{i\}$ with $i$ in position $j$. By Cramer's rule, $\det Y_F\,\lambda^F_i(v)=(-1)^{n-j}\det[Y_R,v]$. Multiply the sum by $\det[Y_R,v]$ and restrict to a generic point of $H_R$. The two facets at $R$ give the same vector $\lambda^F(v)$, namely the coordinates with respect to $Y_R$ extended by zero, so their remaining factors agree. They come with the signs $\sgn\det X_F\cdot(-1)^{n-j}=\sgn\det[X_R,x_i]$. The two vertices $x_i$ completing $R$ lie on opposite sides of the hyperplane spanned by $X_R$, since the cones over the facets form a complete fan. So these signs are opposite and the pole cancels.
+
+Hence the sum is a polynomial in $v$. It is homogeneous of degree $\deg p-2m<0$, so it vanishes.
+\end{proof}
+
+\subsection{An isotropic subspace}
+On $\R^{\calF_A}$ consider the form $\beta(z,z')=\sum_{F\in\calF_A}w_F(u)z_Fz'_F$, and let $W_A$ be the space of vectors $(g(\lambda^F(u)))_{F\in\calF_A}$ with $g$ a polynomial of degree less than $m$. By Lemma~\ref{lem:cancel}, $\beta$ vanishes on $W_A\times W_A$. Let $p_A,q_A$ be the numbers of positive and negative weights $w_F(u)$. A nonzero $z\in W_A$ cannot be supported on coordinates of one sign only, since then $\beta(z,z)\ne0$. So the projections of $W_A$ to the positive and to the negative coordinates are injective, and therefore
+\begin{equation}\label{eq:sig}
+ |S_A|=|p_A-q_A|=|\calF_A|-2\min(p_A,q_A)\le|\calF_A|-2\dim W_A .
+\end{equation}
+
+\subsection{Independent evaluations}
+Let $Q=\{z:\langle z,x_i\rangle\le1\ (1\le i\le V)\}$ be the polar polytope. It is simple; the vertex $z_F$ belonging to $F\in\calF$ is the one at which exactly the inequalities $i\in F$ are tight, and its neighbours correspond to the facets meeting $F$ in a ridge. Choose a linear function $c$ taking different values on the vertices of $Q$. Let $I(F)$ be the set of $i\in F$ for which the neighbour of $z_F$ reached by releasing the inequality $i$ has a smaller value of $c$, and let $k_F=|I(F)|$. Put $I_A(F)=I(F)\setminus A$.
+
+\begin{lemma}\label{lem:polar}
+If $d_A=2m$, then $|S_A|\le\#\{F\in\calF_A:|I_A(F)|=m\}$.
+\end{lemma}
+\begin{proof}
+For $m=0$ both sides equal $1$. Let $m>0$ and $F\in\calF_A$, and let $G$ be the face of $Q$ on which the inequalities in $A\cup I_A(F)$ are tight. It contains $z_F$. The edges of $G$ at $z_F$ are obtained by releasing some $i\in F\setminus(A\cup I_A(F))$, and along each of them $c$ increases. Since $Q$ is simple, $z_F$ is therefore the unique minimum of $c$ on $G$.
+
+Consider the facets $F\in\calF_A$ with $|I_A(F)|<m$, ordered by the value $c(z_F)$, and for each the monomial $g_F(t)=\prod_{i\in I_A(F)}t_i$. Then $g_F(\lambda^F(u))\ne0$. If $g_F(\lambda^{F'}(u))\ne0$, then $F'\supseteq A\cup I_A(F)$, so $z_{F'}\in G$ and $c(z_{F'})\ge c(z_F)$. Hence the matrix $\big(g_F(\lambda^{F'}(u))\big)$ is triangular with nonzero diagonal, and $\dim W_A\ge\#\{F\in\calF_A:|I_A(F)|<m\}$.
+
+Replacing $c$ by $-c$ replaces $|I_A(F)|$ by $2m-|I_A(F)|$. So also $\dim W_A\ge\#\{F\in\calF_A:|I_A(F)|>m\}$. Now apply \eqref{eq:sig}.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:expand} and~\ref{lem:polar},
+\[
+ 2^n|D|\ \le\sum_{A:\ d_A\text{ even}}\#\{F\in\calF_A:|I(F)\setminus A|=d_A/2\}.
+\]
+Count by facets. For a fixed $F$ with $k_F=k$, a face $A\subseteq F$ is counted when $F\setminus A$ has as many elements in $I(F)$ as outside it. The number of such faces is $\sum_m\binom km\binom{n-k}m=\binom nk$. Hence $2^n|D|\le\sum_F\binom n{k_F}$. The number of vertices of $Q$ with exactly $k$ lower neighbours is $h_k$ \cite[Section 8.3]{Ziegler}, so $\sum_F\binom n{k_F}=\sum_kh_k\binom nk$. Finally $\binom nk\le\binom n{\lfloor n/2\rfloor}$ and $\sum_kh_k=f$.
+\end{proof}
+
+Corollary~\ref{cor:share} follows from $f\le M(n,V)$ and Stirling's formula.
+
+
+\section{Relation to toric topology}\label{sec:toric}
+
+All data entering \eqref{eq:degree} are signs, so one may move the $y_i$ to rational points and rescale them to integer vectors. These define a quasitoric orbifold over $Q$ \cite{PS}, in which the face of $Q$ dual to $A$ gives a suborbifold $M_A$ of complex dimension $d_A$. For even $d_A$, the sum $S_A$ is up to sign the value at $y=1$ of the $T_y$-genus of the corresponding projected multi-fan \cite[Section 3]{HM}. For unimodular data this is the signature of the manifold $M_A$ \cite[Theorem 10.1 and Corollary 10.2]{HM}, \cite[Corollary 3.2]{Panov}, \cite[Proposition 9.5.3]{BP}. A signature is at most the middle Betti number, which here is an $h$-number \cite[Section 4]{PS}, and summing over the faces gives Theorem~\ref{thm:main} again. So in the unimodular case the theorem is a short consequence of published results. In general $M_A$ is an orbifold; the signature formula is then indicated in \cite[Section 12]{HM}, with details left to the reader, and we did not find it stated as a theorem. Lemmas~\ref{lem:cancel} and~\ref{lem:polar} replace this input by an elementary argument.
+
+\section{Formal verification}
+
+The following have been proved in Lean 4 (version 4.37.1) with Mathlib v4.37.1, for simplicial convex $n$-polytopes over the real numbers, $n\ge2$: the inequalities $2^n|D|\le\sum_F\binom n{k_F}\le f\binom n{\lfloor n/2\rfloor}$, the independence of $D$ from $u$, Corollary~\ref{cor:share} including the asymptotic equivalence and $s_n\to0$, and the cancellation identity of Lemma~\ref{lem:cancel} at generic points. The files contain no \texttt{sorry}, \texttt{native\_decide} or added axiom; the axioms used are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The compiled proof was replayed with \texttt{leanchecker} and checked with the independent kernel \texttt{nanoda}.
+
+The formal proof differs from the text in places: the independence of $u$ is proved by crossing walls rather than by topological degree; Lemma~\ref{lem:cancel} is proved by restricting to a line; and the final count uses a bijection instead of the binomial identity. \emph{Not} formalised are the fact that the signed count \eqref{eq:degree}, which Lean takes as the definition of $D$, is the topological degree of the map, the $h$-vector form of Theorem~\ref{thm:main}, the bound \eqref{eq:B}, Corollary~\ref{cor:few}, the consequence for linear complementarity, the translation of $P$ to contain the origin, and Sections~\ref{sec:toric} and~\ref{sec:open}. The Lean project is included with this paper as ancillary files, in the folder \texttt{anc}.
+
+\section{Open questions}\label{sec:open}
+
+The bound of Corollary~\ref{cor:share} is exact for $n=2,3$ and not for $n=4$, where $s_4=\frac14$. Cyclic polytopes admit vertex maps with $|D|=\binom{\lfloor (V-1)/2\rfloor}{\lfloor n/2\rfloor}$ for suitable parities of $V$ \cite[Proposition D]{BearAll}, which gives $s_{2r}\ge 2^{-r}$ and $s_{2r+1}\ge 2^{-r-1}$.
+
+\begin{question}
+What are the exact value and the true order of $s_n$ for $n\ge5$?
+\end{question}
+
+\begin{question}
+Is the maximal degree of an $n$-dimensional linear complementarity map equal to $\binom{n-1}{\lfloor(n-1)/2\rfloor}$, as Morris conjectured?
+\end{question}
+
+\section*{Use of AI}
+The author posed the problem and directed the investigation, which was carried out with AI systems, and decided to put the whole problem to GPT Pro (OpenAI). The argument proved here comes from GPT Pro's answer to a brief that the AI assistant Claude (Anthropic) drafted at the author's request. Claude also checked the argument, formalised it in Lean and drafted the text. No human has checked the proofs or the definitions in the Lean files.
+
+\begin{thebibliography}{99}
+
+\bibitem{BearAll} Laughing Bear, \emph{Bounds for the topological degree of fewnomial maps in every number of variables, and the case of five variables}, preprint, hexagon:2612.08610, 2026.
+\bibitem{BearEdge} Laughing Bear, \emph{Degree bounds for vertex maps of simplicial $4$-polytopes in terms of edge degrees}, preprint, hexagon:2612.08608, 2026.
+\bibitem{BearEighth} Laughing Bear, \emph{The maximal degree of vertex maps of simplicial $4$-polytopes, and edge-disjoint triangular faces}, preprint, hexagon:2612.09366, 2026.
+\bibitem{Bear34} Laughing Bear, \emph{The maximal topological degree of fewnomial maps in three and four variables}, preprint, hexagon:2612.00393, 2026.
+\bibitem{BihanRule} F.~Bihan, \emph{Descartes' rule of signs for the topological degree}, arXiv:2611.34336, 2026.
+\bibitem{BihanMaps} F.~Bihan, \emph{Topological degree of sparse polynomial maps}, arXiv:2610.29808, 2026.
+\bibitem{BP} V.~M.~Buchstaber and T.~E.~Panov, \emph{Toric topology}, arXiv:1210.2368.
+\bibitem{CPS} R.~W.~Cottle, J.-S.~Pang and R.~E.~Stone, \emph{The linear complementarity problem}, Academic Press, 1992.
+\bibitem{HM} A.~Hattori and M.~Masuda, \emph{Theory of multi-fans}, Osaka J. Math. \textbf{40} (2003), 1--68.
+\bibitem{Levinstein} S.~Levinstein, \emph{A sharp spherical Gauss--Bonnet bound on the topological degree of three-dimensional fewnomial maps}, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24567882}.
+\bibitem{McMullen} P.~McMullen, \emph{The maximum numbers of faces of a convex polytope}, Mathematika \textbf{17} (1970), 179--184.
+\bibitem{Morris} W.~D.~Morris Jr., \emph{On the maximum degree of an LCP mapping}, Math. Oper. Res. \textbf{15} (1990), 423--429.
+\bibitem{Panov} T.~E.~Panov, \emph{Hirzebruch genera of manifolds with torus action}, arXiv:math/9910083.
+\bibitem{PS} M.~Poddar and S.~Sarkar, \emph{On quasitoric orbifolds}, Osaka J. Math. \textbf{47} (2010), 1055--1076.
+\bibitem{Stewart} D.~E.~Stewart, \emph{A note on high degree linear complementarity problems}, Bull. Austral. Math. Soc., 1992, \url{https://doi.org/10.1017/S0004972700037096}.
+\bibitem{Ziegler} G.~M.~Ziegler, \emph{Lectures on polytopes}, Springer, 1995.
+
+\end{thebibliography}
+
+\end{document}

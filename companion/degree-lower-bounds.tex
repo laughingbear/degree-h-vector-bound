@@ -1,0 +1,538 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\calF}{\mathcal F}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cyc}{\mathrm{cyc}}
+\DeclareMathOperator{\diag}{diag}
+
+\title[Lower bounds and an exponential rate]{Lower bounds for the degree of vertex maps of simplicial polytopes,\\ and a criterion for exponential decay on cyclic polytopes}
+\author{Laughing Bear}
+\address{Independent researcher. ORCID: 0009-0000-5554-3174}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 14P25; Secondary 55M25, 52B05, 52B11}
+\keywords{topological degree, fewnomial systems, cyclic polytope, simplicial polytope}
+\hypersetup{pdftitle={Lower bounds for the degree of vertex maps of simplicial polytopes, and a criterion for exponential decay on cyclic polytopes},
+ pdfauthor={Laughing Bear}, pdfkeywords={topological degree, fewnomial systems, cyclic polytope, simplicial polytope}}
+
+\begin{document}
+
+\begin{abstract}
+For vertex maps of simplicial convex $n$-polytopes, let $s_n$ be the limiting largest ratio of the absolute degree to the maximum number of facets. A companion paper shows that $s_n\to0$. Here we give lower bounds: $s_n\ge1/(n+1)$ for odd $n$, an explicit bound of order $((1+\sqrt2)/4)^{n/2}$ for even $n$, and $s_6\ge 31/200$. We also show that a random block problem has a well-defined exponential rate $\Lambda$, and that $\Lambda<2$ if and only if the degree ratio decays exponentially on even-dimensional cyclic polytopes, for arbitrary assigned vectors. We do not know whether $\Lambda<2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $P\subset\R^n$ be a simplicial convex $n$-polytope with $V$ vertices and the origin in its interior, and let vectors $y_1,\dots,y_V\in\R^n$, every $n$ of them linearly independent, be assigned to its vertices. Extending linearly over each facet and projecting radially gives a map $\partial P\to S^{n-1}$; let $D$ be its degree. Let $M(n,V)$ be the number of facets of the cyclic polytope $C(V,n)$, the largest possible \cite{McMullen}, and put
+\[
+ s_n=\limsup_{V\to\infty}\max\frac{|D|}{M(n,V)} .
+\]
+The companion paper \cite{Companion} proves $s_n\le 2^{-n}\binom n{\lfloor n/2\rfloor}$, so that $s_n\to0$. The bound is exact for $n=2,3$ \cite{Bear34}, and $s_4=\frac14$ \cite{BearEighth}. Through F.~Bihan's reduction \cite{BihanMaps} these questions concern the topological degree of real fewnomial maps. Cyclic polytopes give $s_{2r}\ge 2^{-r}$ and $s_{2r+1}\ge 2^{-r-1}$ \cite[Proposition D]{BearAll}.
+
+\begin{theorem}\label{thm:floors}
+\textup{(a)} $s_n\ge 1/(n+1)$ for every odd $n\ge3$. \textup{(b)} For every $r\ge1$,
+\[
+ s_{2r}\ge\frac12\Big[\Big(\tfrac{1+\sqrt2}4\Big)^r+\Big(\tfrac{1-\sqrt2}4\Big)^r\Big].
+\]
+\textup{(c)} $s_6\ge(3\sqrt3-4)/8$. \textup{(d)} $s_6\ge 31/200$.
+\end{theorem}
+Part (a) improves on $2^{-r-1}$ for $n\ge5$, part (b) exceeds $2^{-r}$ for $r\ge4$, and (d) improves (c).
+
+A \emph{block} in $\R^{2r}$ is a triple $(a,b^0,b^1)$ of vectors. For $r$ independent blocks from one distribution let $d$ be the signed count of \S\ref{L:1}, taken as the unnormalised sum over the $2^r$ choices, and let $E_r$ be the supremum of $|\mathbb Ed|$ over all distributions for which the transversal determinants are almost surely nonzero. Let $b_r=E_r/2^r$ and let $c_r$ be the limsup in $V$ of the maximal $|D|/M(2r,V)$ over all assignments of vectors to the vertices of $C(V,2r)$. Put $w_r=r!e^r/r^r$.
+
+\begin{theorem}\label{thm:rate}
+\textup{(a)} $E_{r+s}/w_{r+s}\ge (E_r/w_r)(E_s/w_s)$, so $\Lambda=\lim_{r\to\infty}E_r^{1/r}$ exists, and
+\[
+ \Lambda=\sup_{r\ge1}(E_r/w_r)^{1/r}=\sup_{m,\mu,z>0}\frac1z\log\Big(\sum_{k=0}^md_k(\mu)\frac{z^k}{k!}\Big),
+\]
+where $\mu$ runs over laws with densities of triples of vectors with $2m$ rows, $d_k(\mu)$ is the absolute expected score using the first $2k$ rows and $k$ samples, and $d_0=1$. \textup{(b)} $\Lambda<2$ if and only if $\limsup_{r\to\infty}c_r^{1/r}<1$.
+\end{theorem}
+
+Here $1.207\approx(1+\sqrt2)/2\le\Lambda\le2$: the upper bound is clear, and the lower bound holds because the construction proving Theorem~\ref{thm:floors}(b) is a law of blocks (\S\ref{E:2}). We do not know whether $\Lambda<2$. Theorem~\ref{thm:rate}(b) concerns cyclic polytopes only, and Theorem~\ref{thm:rate} raises no lower bound in any particular dimension.
+
+\subsection*{How the results were checked}
+None of the results of this paper is formalised in a proof assistant. Each argument was read by a separate session of an AI system which had not written it. Small cases of the constructions behind Theorem~\ref{thm:floors} were tested in exact arithmetic. The finite sign checks used for Theorem~\ref{thm:floors}(d) are reproduced by the ancillary program \texttt{anc/verify-blocks.py}, which uses only integers and rational numbers. For Theorem~\ref{thm:rate}, the product construction and an identity used in part (b) were tested exactly in small cases.
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{Odd dimensions}\label{O}
+Let $n=2r+1\ge3$, let $V=2m$ with $m$ \emph{odd}, put $h=2\pi/V$ and $x_j=jh$, with indices mod $V$. Let $P$ be the convex hull of the points $(\cos x_j,\sin x_j,\dots,\cos(r+1)x_j,\sin(r+1)x_j)$ in $\R^{2r+2}$. Its facets are the unions $T$ of $r+1$ disjoint pairs $\{i,i+1\}$. Let $K_\varphi$ be the image of $P$ under the projection which keeps the first $2r$ coordinates and replaces the last two by $\cos((r+1)x-\varphi)$. For generic $\varphi$ it is a simplicial $n$-polytope with $V$ vertices, and the facets of $P$ lying on one side of the direction of projection form a ball $U_\varphi$ whose boundary is $\partial K_\varphi$.
+
+Fix $\delta$ with $h/2<\delta<h$, let $E(z)=(1,\cos z,\sin z,\dots,\cos rz,\sin rz)$, and assign to the vertex $j$ the vector
+\[
+ y_j=(-1)^jE(z_j),\qquad z_j=x_j+(-1)^j\delta .
+\]
+
+\textbf{A sum over facets of $P$.} Extending linearly over each $T\in U_\varphi$ and counting how often $0$ is covered gives $\deg K_\varphi=\sum_{T\in U_\varphi}\tau(T)$, where $\tau(T)=\pm1$ if the $2r+2$ vectors of $T$ contain $0$ in the interior of their convex hull and $0$ otherwise.
+
+\textbf{$U_\varphi$ is a window of $m$ slices.} For $T$ with pairs $\{i,i+1\}$ let $S(T)\in\mathbb Z/V$ be the sum of the $r+1$ numbers $i$. The facet $T$ is cut out by the trigonometric polynomial $\prod_i\big(\cos\tfrac h2-\cos(x-x_i-\tfrac h2)\big)\ge0$. Its part of top frequency is a fixed multiple of $\cos((r+1)x-hS(T)-(r+1)h/2)$. So the side on which $T$ lies depends only on $hS(T)$ plus a constant, and $U_\varphi$ consists of all $T$ with $S(T)$ in $m$ consecutive values $a,a+1,\dots,a+m-1$. Turning $\varphi$ moves $a$.
+
+\textbf{Spread facets contain $0$.} Call $T$ spread if different pairs of $T$ are at least three steps apart. For a pair $\{i,i+1\}$ with $i$ odd we have $z_i<z_{i+1}$, with signs $-,+$. For $i$ even the order is $z_{i+1}<z_i$, because $2\delta>h$, again with signs $-,+$. Different pairs do not interleave, since $3h-2\delta>h$. So around the circle the vectors are $-E,+E,-E,+E,\dots$ at distinct points. A nonzero trigonometric polynomial of degree $r$ has at most $2r$ zeros, so any $2r+1$ of these $E$'s are independent and the linear relation among all $2r+2$ of them has coefficients of alternating sign. Hence the relation among the $y_j$, $j\in T$, has coefficients of one sign, and $\tau(T)\ne0$.
+
+\textbf{The sign depends only on the parity of $S$.} List the vertices of $T$ pair by pair, as $i,i+1$, in cyclic order. In this order all facets of $P$ have the same orientation, and the choice of the first pair does not matter, since moving a pair from front to back is an even permutation. Ordering instead by $z$ needs one transposition for each even $i$, and in the order by $z$ the sign is the same for all spread $T$. The number of even $i$ is congruent to $r+1-S(T)$ mod $2$, so $\tau(T)=\varepsilon(-1)^{S(T)}$ with a fixed sign $\varepsilon$.
+
+\textbf{Moving the window.} Each value of $S$ is taken by $V^r/(r+1)!+O(V^{r-1})$ facets, of which $O(V^{r-1})$ are not spread. Let $D_a$ be the degree for the window starting at $a$. Passing from $a$ to $a+1$ removes the slice $a$ and adds the slice $a+m$. Since $m$ is odd these have opposite signs $\tau$, so both changes act in the same direction:
+\[
+ |D_{a+1}-D_a|=\frac{2V^r}{(r+1)!}+O(V^{r-1}).
+\]
+Hence one of the two polytopes has $|D|\ge V^r/(r+1)!-O(V^{r-1})$. Since $M(n,V)=2V^r/r!+O(V^{r-1})$, the ratio is at least $1/(2(r+1))-O(1/V)=1/(n+1)-O(1/V)$. This proves Theorem~\ref{thm:floors}(a). \qed
+
+\subsection{Even cyclic polytopes: parts (b) and (c)}
+Here $N$ is a number of blocks of consecutive vertices, and $u=e_{2r}$.
+\subsubsection{The source facets}\label{E:1}
+Fix $r$ and take $N$ blocks of $2N+1$ consecutive vertices each, so $V=N(2N+1)$. Use distinct increasing parameters on the ordinary moment curve $(t,t^2,\ldots,t^{2r})$. Call a facet good if it consists of $r$ consecutive-vertex pairs taken from $r$ distinct blocks, each pair internal to its block.
+
+All these sets are facets. The product of the $2r$ linear factors vanishing at the chosen parameters is positive at every other sample, since each pair is consecutive. The increasing orders of the vertices of these facets all have the same boundary orientation sign. Indeed, appending any other sample to their ordered lists gives the same affine determinant sign by the Vandermonde formula, since the number of intervening vertices is even. Choose the overall orientation to give sign $+1$.
+
+There are $\binom Nr(2N)^r$ good facets. The even-dimensional maximum facet count is
+\[
+ M(2r,V)=\binom{V-r}{r}+\binom{V-r-1}{r-1}
+         \sim V^r/r!.
+\]
+The good facets alone have this same asymptotic. All other facets together contribute $o(M)$ to the degree, uniformly in the assigned vectors. Thus a uniform good facet can be used for the limiting signed average. Its blocks form a uniform $r$-subset and its $r$ edge choices within blocks are independent and uniform.
+
+
+\subsubsection{Realizing two choices at each sampled block}\label{E:2}
+Number the blocks $j=1,\ldots,N$. Set $t_j=j/(N+1)$, prescribe signs $h_j\in\{-1,1\}$, and write
+\[
+ v(t)=(1,t,\ldots,t^{2r-1})^{\mathsf T},\qquad u=e_{2r}.
+\]
+The two types of internal edge at block $j$ will give the second columns
+\[
+ b_{j,0}=v'(t_j),\qquad b_{j,1}=h_jv(2+t_j).
+\]
+Call type 0 a tangent and type 1 a far point. In block $j$, indexed locally by $k=0,\ldots,2N$, define
+\[
+ Z_{j,0}=v(t_j),\quad
+ Z_{j,k+1}=Z_{j,k}-(-1)^k\eta b_{j,k\bmod2},\quad
+ Y_{j,k}=(-1)^kZ_{j,k}.
+ \tag{E3}
+\]
+The positive parameter $\eta$ is chosen small for each finite $N$. Consecutive assigned columns satisfy $Y_{j,k}+Y_{j,k+1}=\eta b_{j,k\bmod2}$. Each type occurs on exactly $N$ internal edges. In the language of \S\ref{L:1}, block $j$ is the block $(v(t_j),b_{j,0},b_{j,1})$, so the limiting signed averages computed below are expected scores of a law of blocks, divided by $2^r$.
+
+In the determinant of a good facet replace each ordered pair of columns by
+\[
+ (Y_{j,k},\,b_{j,k\bmod2}).
+\]
+This preserves its sign. If the coordinates of $u$ in this new basis on the pair are $a,b$, its original coordinates are $a+b/\eta,b/\eta$. The limiting new columns as $\eta\downarrow0$ are
+\[
+ \big((-1)^k v(t_j),\,b_{j,k\bmod2}\big). \tag{E4}
+\]
+They form a basis, and every second coordinate of $u$ is nonzero, as shown below. Thus for sufficiently small $\eta$ the facet contributes exactly when every limiting second coordinate is positive. There is no restriction on the signs of the limiting first coordinates.
+
+All requirements concern finitely many good facets at this $N$. For an explicit choice one can halve $\eta$ from $1$ until all good-facet determinant signs and both original coordinate signs per pair agree with the predictions above. Then take an arbitrarily small generic perturbation preserving these strict tests. One deterministic rule is to enumerate rational arrays by increasing height, breaking ties lexicographically, and take the first within $\eta^2$ in maximum norm satisfying the tests and making any $2r$ columns independent and any $2r-1$ independent together with $u$. Here height is the largest absolute numerator or positive denominator in reduced form. The required open set is nonempty by density.
+
+
+\subsubsection{The signed counting rule}\label{E:3}
+List the $r$ selected blocks in increasing order. Let $J\subseteq\{1,\ldots,r\}$ be the positions using far points, let $k=|J|$, and write $h_i$ for the sign at sampled position $i$. The set $J$ is uniformly distributed among all $2^r$ choices.
+
+Remove scalar signs from (E4) and sort the columns by parameter, with a derivative immediately after its value. This gives a positive determinant. Indeed the usual increasing Vandermonde determinant stays positive in the confluent limit, replacing $v(t+\delta)$ by $(v(t+\delta)-v(t))/\delta$ and letting $\delta\downarrow0$. All differences between distinct nodes remain positive.
+
+Deleting a second column, whether a derivative or a far point, and deleting the last row also leaves a positive Vandermonde determinant of the same kind. Cramer's rule for $u=e_{2r}$ therefore gives the sign $(-1)^\ell$ for the coordinate of that column in sorted position $\ell$, numbered from 1. Restoring its scalar sign multiplies the coordinate sign by the same sign.
+
+\textbf{The facet contributes precisely when both rules hold.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Each $i\notin J$ has an even number of members of $J$ before it. Its derivative has sorted position $2i-|J\cap\{1,\ldots,i-1\}|$.
+\item The $\ell$-th member $i$ of $J$ satisfies $h_i=(-1)^{k-\ell}$. Its far column has sorted position $2r-k+\ell$.
+\end{itemize}
+For such a facet the signed contribution is $(-1)^k$. To check it, moving all far columns to the end in order crosses two columns per later tangent and one per later far choice. The sorting sign is $(-1)^{\binom k2}$. The required product of the $k$ far signs is also $(-1)^{\binom k2}$. These cancel. The first columns of (E4) supply the remaining factor $(-1)^k$.
+
+\subsubsection{Alternating signs}\label{E:4}
+Take $h_j=(-1)^j$. For fixed $r$ the ordered sampled signs tend to independent fair signs. Pair the consecutive blocks in advance. The probability of sampling both from one pair or sampling an unpaired last block is $O_r(1/N)$. Conditional on the distinct pairs sampled, the choices within them are independent and fair.
+
+Scan the first rule from the left. Chosen positions must come in disjoint adjacent pairs, except for a possible final single choice at position $r$. Unchosen positions are single skips. For $k$ choices the second rule holds with probability $2^{-k}$. Write $A_r$ for the expected signed sum over $J$, before division by $2^r$.
+
+
+\subsubsection{Evaluating the floors}\label{E:5}
+For $r\ge2$ the first position is skipped or begins a chosen pair. Removing that pair leaves the prescribed alternating signs on the remaining chosen positions unchanged. The two cases yield
+\[
+ A_0=1,\qquad A_1=1-\tfrac12,\qquad
+ A_r=A_{r-1}+\tfrac14 A_{r-2}.
+\]
+Hence $A_r=\tfrac12(\alpha^r+\beta^r)$ with $\alpha=(1+\sqrt2)/2$ and $\beta=(1-\sqrt2)/2$. The normalized degree tends to $2^{-r}A_r$, proving Theorem~\ref{thm:floors}(b). In particular $A_4=17/16$ and the sequence increases from $r=1$ onward.
+
+For $r=3$ use three consecutive intervals of signs $-,+,-$, of lengths $(1-p)/2,p,(1-p)/2$ in the $t$ parameter. The signed sum over $J$ is
+\[
+ 1+\mathbf1_{(h_1,h_2)=(-,+)}+\mathbf1_{(h_2,h_3)=(-,+)}
+   -\mathbf1_{h_3=+}-\mathbf1_{(h_1,h_2,h_3)=(+,-,+)},
+\]
+where the two-letter subscripts denote ordered sign strings. The last pattern is impossible. The sum is $2$ for $(-,+,-)$, $0$ for $(+,+,+)$, and $1$ otherwise among possible strings. The limiting normalized degree is
+\[
+ \frac18\left(1+6p\left(\frac{1-p}{2}\right)^2-p^3\right).
+\]
+Taking $p=2-\sqrt3$ proves Theorem~\ref{thm:floors}(c). Taking $p=1/3$ gives $4/27$.
+
+
+\subsection{Balanced blocks in dimension six: part (d)}\label{sec:four}
+The finite sign checks used below are reproduced by the program \texttt{verify-blocks.py}, which accompanies this paper and uses only integers and rational numbers (run it with assertions enabled). Let $E_3$ be the supremum of $|\mathbb Ed|$, where $d$ is the score defined in \S\ref{F:1} and the three blocks are independent samples of one distribution. We show $E_3\ge 31/25$, which gives (d).
+\subsubsection{Signed conventions}\label{F:1}
+A block is a triple $(a,b,c)$, offering $(a,b)$ or $(-a,c)$ equally often. For three sampled blocks, put $v_i^0=b_i$, $v_i^1=c_i$. For each $\sigma\in\{0,1\}^3$ use the columns
+\[
+ L_\sigma=[a_1,v_1^{\sigma_1},a_2,v_2^{\sigma_2},a_3,v_3^{\sigma_3}].
+\]
+The score of the sample is the sum of
+\[
+ (-1)^{|\sigma|}\sg\det L_\sigma
+ \tag{F1}
+\]
+over choices for which coordinates $2,4,6$ of $L_\sigma^{-1}u$ are positive. We work with generic $u$ and invertible transversal bases. The score is invariant under permutation of the blocks because each block has two columns.
+
+Quotienting by the span of the three $a_i$ gives the three pairs of an octahedron in dimension three. Its cone coordinates are precisely the three tested coordinates. Formula (F1) includes the coherent orientation sign from the choice of opposite vertices and a fixed orientation of the quotient. Thus the sum is a signed degree, independent of generic $u$. We keep the same determinant convention across samples.
+
+\subsubsection{Construction of four groups}\label{F:5}
+We construct the following scores with one coherent convention. The group labels are $0,1,2,3$. Every triple with a repeated label has score $+1$. The distinct triple $012$ has score zero. The other three distinct triples have score $+2$.
+
+Take group probabilities $1/5,1/5,1/5,2/5$. The probability of distinct labels including 3 is $36/125$ and the probability of $012$ is $6/125$. This gives
+\[
+ \mathbb E d\ \longrightarrow\
+ 1+\frac{36}{125}-\frac{6}{125}=\frac{31}{25}.
+\]
+The construction makes the score statements exact on triples of distinct blocks in arbitrarily large finite lists. The limit here allows independent draws with replacement, with collisions costing $o(1)$. \S\S\ref{F:6}--\ref{F:9} give the data and proofs.
+
+
+\subsubsection{Integer data and the distinct triples}\label{F:6}
+Let $A_i$ be the $(i+1)$st unit vector of $\R^6$ for $0\le i\le3$. The following vectors are rows in the table and used as columns in determinants.
+\[
+\begin{array}{c|rrrrrr|rrrrrr}
+ i&\multicolumn{6}{c|}{B_i}&\multicolumn{6}{c}{C_i}\\\hline
+ 0&0&5&-1&-6&1&-3&0&5&-6&6&-1&-1\\
+ 1&-4&0&5&5&1&-1&-5&0&5&-4&-1&-2\\
+ 2&6&-4&0&-5&1&0&5&0&0&3&-1&-3\\
+ 3&3&-2&-2&0&1&4&-3&1&-4&0&-1&2\\ \hline
+ i&\multicolumn{6}{c|}{D_i}&\multicolumn{6}{c}{E_i}\\\hline
+ 0&4&-2&5&1&1&-5&1&2&3&2&-4&5\\
+ 1&-4&-3&4&5&1&3&3&0&-2&0&2&4\\
+ 2&-3&3&1&-3&-1&0&0&1&2&-1&-1&2\\
+ 3&-5&4&-4&-4&1&-2&3&0&-3&4&-1&-3
+\end{array}
+\]
+Set $G_i=-C_i$ and take $F_0=A_1$, $F_1=-A_0$, $F_2=F_3=A_0$. Then
+\[
+ \det[A_i,B_i,D_i,E_i,F_i,G_i]>0
+ \quad\text{for all four groups}.
+\]
+Define the vector polynomial
+\[
+ x_i(t)=A_i+t B_i+t^2D_i+t^3E_i+t^4F_i+t^5G_i.
+\]
+For a finite list choose distinct parameters $t=\varepsilon j$ with integer indices $j=1,\ldots,N$. For group $i$ the block at this parameter has data
+\[
+ \big(x_i(t),x'_i(t),C_i\big). \tag{F5}
+\]
+Use small positive $\varepsilon$ for each fixed list and then a small generic perturbation of the data.
+
+For the distinct triples use $u=(1,2,4,0,-3,4)^{\mathsf T}$ and first set $\varepsilon=0$. The verifier computes (F1) by Cramer's rule, with all determinants and tested numerators nonzero. In lexicographic order of the three bits the contributions are
+\[
+\begin{array}{c|rrrrrrrr}
+012&0&0&0&0&0&0&0&0\\
+013,\ 023,\ 123&0&0&0&0&0&1&1&0 .
+\end{array}
+\]
+They persist under the two small perturbations. The repeated cases require separate arguments because their bases are singular at the centres.
+
+
+\subsubsection{Two blocks in the same group}\label{F:7}
+Let the two parameters in group $i$ be $s,s+h$ with $h>0$, and let group $j\ne i$ supply the third block. Put $x=x_i$ and abbreviate the third pair by $(a,v)$, tending to $(A_j,V)$ with $V=B_j$ or $C_j$. Use the same $u$ as in \S\ref{F:6}.
+
+The limiting calculation uses two matrices, one for each $W=E_i,C_i$,
+\[
+ R(W,V)=[A_i,B_i,D_i,W,A_j,V].
+\]
+Test positivity of coordinates 4 and 6 of $u$ in this basis. When both are positive, count the determinant sign times $(-1)^{[W=C_i]+[V=C_j]}$. Here brackets in exponents are indicators.
+
+\textbf{All tangents in the repeated group.} Write $A=x(s)$, $B=x'(s)$, and use the exact divided differences
+\[
+ D_h=\frac{x(s+h)-A-hB}{h^2},\qquad
+ E_h=\frac{x'(s+h)-B-2hD_h}{h^2}.
+\]
+These tend to $D_i,E_i$. Replacing the four tangent columns by $A,B,D_h,E_h$ divides their determinant by $h^4$, preserving sign. If the coordinates in this basis are $\alpha,\beta,\delta,\gamma$ on those four columns, the two original derivative coefficients are
+\[
+ \beta-\delta/h+\gamma/h^2,\qquad \gamma/h^2.
+\]
+Thus both have the sign of the limiting $E_i$ coordinate for sufficiently small $\varepsilon$. This is exactly the test using $R(E_i,V)$.
+
+\textbf{One tangent and one $C_i$.} For the order $A,B,x(s+h),C_i$ the determinant divided by $h^2$ tends to that of $R(C_i,V)$ including the final pair. The derivative coefficient is $\beta-\delta/h$, with $\delta$ tending to the $D_i$ coordinate in $R(C_i,V)$. For the other order $A,C_i,x(s+h),x'(s+h)$, put
+\[
+ B_h=\frac{x(s+h)-A}{h},\qquad D'_h=\frac{x'(s+h)-B_h}{h}.
+\]
+These tend to $B_i,D_i$. The first four columns have determinant factor $+h^2$ relative to $A,B_h,D'_h,C_i$, since moving $C_i$ across two columns is even. The derivative coefficient is the new $D'_h$ coordinate divided by $h$. Thus exactly one order passes the derivative test. Both have the same limiting tests on $C_i$ and $V$, and the same determinant sign. Together they count exactly the term for $R(C_i,V)$, including its one alternative sign.
+
+
+\subsubsection{Remaining tests for repeated groups}\label{F:8}
+\textbf{Two copies of $C_i$.} In the quotient by the first columns the two copies coincide. The limiting span of the first columns and the two distinct second vectors is
+\[
+ \operatorname{span}(A_i,B_i,A_j,C_i,V).
+\]
+It has dimension five and excludes $u$, by the nonzero numerator for the $D_i$ coordinate of $R(C_i,V)$. The same holds for sufficiently small fixed $\varepsilon$, using the difference of the first two first columns divided by $h$. No sufficiently small perturbation can allow positive second coefficients. In the quotient, the distinct rays of $C_i,V$ are independent and the target lies outside their span. Bounded coefficients would give an impossible limiting representation, and unbounded ones, after division by their sum, would give an impossible nonnegative dependence.
+
+\textbf{Exact checks.} All determinants and tested coordinates in \S\ref{F:7} are nonzero. The verifier also tests the $D_i$ coordinates just used. The four contributions in order $(E_i,B_j),(E_i,C_j),(C_i,B_j),(C_i,C_j)$ are as follows.
+\[
+\begin{array}{c|c|rrrr}
+i&j&00&01&10&11\\\hline
+0&1,2,3&1&0&0&0\\
+1&0,2&0&0&0&1\\
+1&3&0&0&1&0\\
+2&0,1,3&0&1&0&0\\
+3&0&0&0&1&0\\
+3&1&0&1&1&-1\\
+3&2&0&0&0&1
+\end{array}
+\]
+Each row sums to $+1$.
+
+\textbf{Three blocks in group $i$.} Evaluate this sample at $G_i=-C_i$, which is allowed by degree invariance after perturbation. In the positive basis $[A_i,B_i,D_i,E_i,F_i,G_i]$, the curve is $(1,t,\ldots,t^5)^{\mathsf T}$. At distinct parameters, the all-tangent determinant and all three derivative numerators are positive by the confluent Vandermonde formula. This formula follows by replacing a nearby value column by its difference quotient and taking the limit in the ordinary Vandermonde determinant.
+
+Any choice including $C_i$ is rejected. The $C_i$ column and the remaining distinct tangent columns are independent modulo the three first columns: complete the list to a basis using one $C_i$ and two derivatives, whose determinant is a nonzero confluent Vandermonde minor. Their only representation of $-C_i$ requires total coefficient $-1$ on the copies of $C_i$. The same bounded/unbounded argument as above rules out acceptance under small perturbations. A small generic change of the evaluation direction is harmless.
+
+
+\subsubsection{Passing to distributions and convex polytopes}\label{F:9}
+For each $N$ divisible by five, use group counts $N/5,N/5,N/5,2N/5$. The strict assertions in \S\S\ref{F:6}--\ref{F:8} hold simultaneously for all triples of distinct blocks after taking $\varepsilon$ sufficiently small and then perturbing generically. In particular these can be chosen with all transversal determinants nonzero and all the desired scores. For a deterministic prescription, enumerate rational perturbations and positive dyadic values of $\varepsilon$ by increasing common height, testing the finite list of scores by Cramer's rule at a generic rational direction. Existence follows from the strict neighbourhoods just proved.
+
+For the distribution defining $E_3$, choose a uniformly random block in this list with additional arbitrarily small independent continuous noise supported in a ball. With all three indices distinct the scores persist. Index collisions have probability $O(1/N)$ and all scores are bounded. This gives $E_3\ge31/25$ by \S\ref{F:5}.
+
+For the convex realization, take the six-dimensional cyclic polytope with $V=N(2N+1)$ vertices, in $N$ consecutive blocks of size $2N+1$. The facets made of three consecutive pairs from three distinct blocks number $\binom N3(2N)^3\sim V^3/6\sim M(6,V)$. They are facets because the polynomial with the six selected roots is positive at the other samples. Their increasing vertex orders have the same coherent orientation sign by the Vandermonde formula. Choose this sign positive.
+
+For each block $(a,b,c)$ set $Z_0=a$, $v^0=b$, $v^1=c$, and put
+\[
+ Z_{k+1}=Z_k-(-1)^k\eta v^{k\bmod2},\qquad
+ Y_k=(-1)^k Z_k .
+\]
+The recurrence runs for $0\le k<2N$, and $Y_0,\ldots,Y_{2N}$ are the assigned vectors. The sum $Y_k+Y_{k+1}$ is $\eta v^{k\bmod2}$. Changing a consecutive pair to $(Y_k,v^{k\bmod2})$ preserves determinant sign. Coordinates $\alpha,\beta$ in the new pair correspond to $\alpha+\beta/\eta,\beta/\eta$ in the old. Thus for sufficiently small $\eta>0$, the original positivity test reduces to positivity of the second coordinates in the limit. The first-column signs give exactly $(-1)^{|\sigma|}$ in (F1). Take a common generic direction for this finite list and perturb the actual vectors into general position while preserving the strict tests.
+
+The two edge parities occur equally often in every block. The degree divided by $M(6,V)$ therefore tends to $(31/25)/8=31/200$ as $N\to\infty$. This is a lower bound for $s_6$ by its limsup definition. No claim about growth in $r$ follows from the four-group construction alone. \hfill$\square$
+
+\section{The exponential rate on even cyclic polytopes}\label{sec:rate}
+
+We use the notation of the introduction.
+
+\subsection{Conventions and the product construction}\label{L:1}
+A block in $\R^{2r}$ is $(a,b^0,b^1)$. For $r$ blocks and $\sigma\in\{0,1\}^r$ let
+\[
+ L_\sigma=[a_1,b_1^{\sigma_1},\ldots,a_r,b_r^{\sigma_r}].
+\]
+Its contribution is $(-1)^{|\sigma|}\sg\det L_\sigma$ if all even coordinates of $L_\sigma^{-1}u$ are positive, and zero otherwise. The sum is the signed degree after quotienting by the first columns, with a fixed orientation convention. It is independent of generic $u$. The normalized score is the sum divided by $2^r$. Exchanging whole blocks preserves the score. We assume transversal determinants nonzero almost surely. Arbitrarily small independent continuous perturbations preserve the limiting expected scores by local constancy and bounded convergence. Thus densities suffice for suprema.
+
+\textbf{Product lemma.} Fix $r$ and finitely many groups $g$ with probabilities $p_g$. Give each group a law of triples with $2r$ rows and a density. Let $D_{g,k}$ denote its signed expected score on the first $2k$ rows, $D_{g,0}=1$. There exist balanced laws whose expected scores tend to
+\[
+ \sum_{\sum k_g=r}\frac{r!}{\prod_g k_g!}
+      \prod_g p_g^{k_g}D_{g,k_g}. \tag{L3}
+\]
+All $D_{g,k}$ may be made nonnegative simultaneously.
+
+\textit{Proof.} Choose distinct increasing group centres $t_g$. Let
+$v(t)=(1,t,\ldots,t^{2r-1})^{\mathsf T}$. Select a group independently on each draw. For each column $y$ from that group, with rows numbered from zero, use the transformed column
+\[
+ \sum_{i=0}^{2r-1}\eps^i y_i\, v^{(i)}(t_g)/i!.
+\]
+Order the sampled blocks by group. For any selection of columns with $l_g$ columns at centre $g$, the lowest possible total exponent in their exterior product is $\sum_g\binom{l_g}{2}$. At each centre the derivative orders must be distinct. At the lowest exponent they are exactly $0,\ldots,l_g-1$. The coefficient is the product of the local top $l_g$ row determinants times the exterior product of the ordered derivative columns.
+
+For a full determinant the latter factor is positive by the confluent Vandermonde formula. This follows by taking divided differences of increasing, distinct nodes near each centre in the ordinary Vandermonde determinant. The same statement holds with one fewer column after omitting the last row.
+
+
+\subsection{Compatible signs and the limit}\label{L:2}
+Evaluate at $u=e_{2r}$. The numerator for a tested coordinate is the minor obtained by removing its column and the last row, with sign $+1$ since the column is even. At every other group the local determinant cancels in the ratio of signs. At its own group the sign ratio is exactly the local Cramer sign with target $e_{2k_g}$. The local minors are almost surely nonzero by the density assumption.
+
+Consequently for almost every fixed sample and sufficiently small $\eps$, all tests factor by group and the signed determinant factors in the same order. Summing the alternatives yields the product of the local signed scores. Conditional on the counts the groups are independent, giving (L3) by bounded convergence.
+
+Reflecting a single ambient row changes the sign of a degree in any prefix containing that row. This follows by also transforming the evaluation direction and using direction independence. Successively choose the signs of rows $2,4,\ldots,2r$ (one-based) to make each successive prefix expectation nonnegative. This proves the lemma. \hfill$\square$
+
+\textbf{Consequences.} Any prescribed prefix law can be extended by adding independent continuous rows. Take two groups of masses $r/(r+s)$ and $s/(r+s)$ and use nearly optimal laws at sizes $r,s$. Drop the nonnegative contributions of all other counts. Then
+\[
+ E_{r+s}\ge\binom{r+s}{r}\frac{r^r s^s}{(r+s)^{r+s}} E_r E_s
+ =\frac{w_{r+s}}{w_r w_s}E_r E_s.
+\]
+The scores are positive in supremum, for example by this inequality and $E_1=1$. Superadditivity of $\log(E_r/w_r)$ and $w_r^{1/r}\to1$ give the first equality of Theorem~\ref{thm:rate}(a). Explicitly, divide a large index into copies of any fixed index plus a bounded remainder and take logarithms. In particular
+\[
+ E_r\le w_r\Lambda^r,\qquad w_r\sim\sqrt{2\pi r}. \tag{L4}
+\]
+
+For a common law on the first $2m$ rows put $P(z)=\sum_{k=0}^m d_k z^k/k!$. Use $N$ groups of equal probability and extend all rows as needed. Dropping counts above $m$ gives for every $l\ge0$, with $E_0=1$,
+\[
+ E_l\ge l!N^{-l}[z^l]P(z)^N . \tag{L5}
+\]
+For $l<m$ use only the required prefix rows. The law may be chosen separately at every rank $l$.
+
+
+\subsection{What a finite construction must achieve}\label{L:3}
+For fixed real $z>0$, (L5) and the existence of the limit give, for every $\xi>0$,
+\[
+ P(z)^N\le\sum_{l\ge0} E_l\frac{(Nz)^l}{l!}
+ \le C_\xi\exp\big((\Lambda+\xi)Nz\big).
+\]
+Take logarithms, divide by $Nz$, send $N\to\infty$, then $\xi\downarrow0$. Conversely, at rank $m$ take a law with $d_m\ge E_m/2$ and set $z=m/\Lambda$. The last term alone gives
+\[
+ \frac{\log P(z)}z\ge
+ \frac{\Lambda}{m}\left(\log(E_m/2)+m\log(m/\Lambda)-\log m!\right)
+ \longrightarrow\Lambda .
+\]
+This proves Theorem~\ref{thm:rate}(a). In particular the inequality $P(z)>\exp(\alpha z)$ for one finite law and one $z>0$ is necessary and sufficient for $\Lambda>\alpha$.
+
+\subsection{Cyclic polytopes and a polynomial}\label{L:4}
+For $r$ ordered pairs in $\R^{2r}$ define the ordinary kernel as the sign of the interleaved determinant times the indicator that \emph{all} $2r$ coordinates of $u$ are positive. A reversed ordered pair negates this kernel. Write $[x,y]$ for one pair used as input. Extend the kernel multilinearly to formal sums and distributions in each input. It is symmetric in its $r$ pair inputs. Use a common generic direction throughout.
+
+
+\subsection{Consecutive edges and flipping alternate vertices}\label{L:5}
+On a cyclic polytope, any $r$ disjoint internal consecutive pairs form a facet. The polynomial with those $2r$ simple roots is positive at all other sample points. All such facets have the same coherent orientation in increasing order, by the Vandermonde sign with one additional vertex. Set the sign positive. They number $\binom{V-r}{r}\sim M(2r,V)\sim V^r/r!$.
+
+For completeness, $b_r\le c_r$ follows by taking $N$ blocks with $2N+1$ vertices each and independent block triples. Within a block set $Z_0=a$ and
+\[
+ Z_{i+1}=Z_i-(-1)^i\eta b^{i\bmod2},\qquad
+ Y_i=(-1)^iZ_i,\qquad 0\le i<2N,
+\]
+with $Y_{2N}=Z_{2N}$. For an internal edge $Y_i+Y_{i+1}=\eta b^{i\bmod2}$. Changing the pair to $(Y_i,b^{i\bmod2})$ preserves determinant sign. Its coordinates $\lambda,\beta$ become $\lambda+\beta/\eta,\beta/\eta$ in the original pair. Thus strict limiting second-coordinate tests suffice as $\eta\downarrow0$. The first-column signs give the alternative signs. The two parities are equiprobable and $\binom Nr(2N)^r\sim M(2r,N(2N+1))$. Take $\eta$ small for each finite sample and perturb generically. The expected ratio tends to the normalized expected score. Maximizing the absolute ratio proves the claim.
+
+Now start with \emph{arbitrary} assigned vectors. Make a directed polygon in their order, omitting the last vertex if $V$ is odd, and include the closing edge. Give its vertices arbitrarily small independent perturbations with densities. In each independent input draw a fresh perturbed polygon and a uniform directed edge. Let $X$ denote this edge law and $Y$ the corresponding edge law after negating every even vertex. Couple the two using the same polygon and edge. Write
+\[
+ F(z)=\langle(X+zY)^r\rangle ,
+\]
+where brackets mean evaluation by the ordinary kernel. At every fixed $r$, $F(0)$ differs from the original signed degree ratio by $o_V(1)$ uniformly when the perturbation balls are sufficiently small for the given assignment. Indeed closing edges, repeats and overlaps cost $O_r(1/V)$, and all other tests are stable. Conversely each unordered set of disjoint internal edges has $r!$ orders and the good facets cover the required asymptotic fraction.
+
+
+\subsection{Two identities for the edge laws}\label{L:6}
+\textbf{Unit disk bound.} For every $|z|\le1$,
+\[
+ |F(z)|\le1. \tag{L6}
+\]
+For a coupled sample, each input switches the sign of precisely one specified column. In a fixed invertible basis with generic target, at most one of the $2^r$ patterns can make all coordinates positive. The surviving monomial has modulus at most one.
+
+\textbf{Balanced difference.} Write $B=X-Y$. Group the edges into two-edge paths with an even middle vertex $a$, left neighbour $l$ and right neighbour $v$. Then
+\[
+ B=\E\,\tfrac12\big([a,v]-[-a,v]+[l,a]-[l,-a]\big).
+\]
+For the first difference, exactly one sign of $a$ allows its coordinate to be positive. The two determinant signs are opposite, so the difference drops the first-coordinate test entirely. The other difference has the same effect with an extra minus sign by reversing the pair. Thus each $B$ is exactly a normalized balanced block $(a,v,l)$, also in mixed products with ordinary edges. These statements hold by expanding one input at a time. In particular $F(-1)$ is a normalized balanced expectation.
+
+\textbf{Triangle identity.} For every generic auxiliary vector $w$, an ordinary input $[x,y]$ can be replaced, after averaging over a closed polygon, by
+\[
+ [x,y]+[y,w]+[w,x]. \tag{L7}
+\]
+The added terms telescope for a fixed polygon with $w$ fixed, since each vertex occurs once as initial and once as terminal vertex. This applies separately in each $Y$ input, using an independent continuous $w$ in each. It also applies with $B$ in the remaining inputs.
+
+To realize (L7), lift the space by two extra dimensions with unit vectors $e,f$ there. Use two balanced blocks
+\[
+ (e,x,w),\qquad (f,y,w),
+\]
+where the old vectors have zero new coordinates. Expanding the second alternatives gives $[x,y]-[x,w]-[w,y]+[w,w]$. The last term will vanish in a generic limit. The other three give (L7), with a common sign from moving $e,f$ to the extra rows and a factor $1/4$ from normalization. The next section treats this limit and the fact that the two blocks have different prescribed laws.
+
+
+\subsection{Polarization with a repeated law}\label{L:7}
+For $R\ge1$ denote the symmetric multilinear normalized balanced expectation on independent inputs by $T_R$. For laws with densities, the diagonal bound is
+$|T_R(\mu^R)|\le b_R$.
+Negating $a$ alone negates the score of a block, so a signed mixture of laws of total absolute mass $M$ has diagonal bound $M^R b_R$ by multilinearity. Here total absolute mass can simply be the sum of the absolute mixture weights.
+
+\textbf{Lemma.} For $1\le m\le R$ and arbitrary laws with densities,
+\[
+ |T_R(\mu^{R-m},\nu_1,\ldots,\nu_m)|
+ \le 2(R+1)b_R\, e^{3m}(R/m)^m . \tag{L8}
+\]
+
+\textit{Proof.} Put $s=m/R$. For $\xi_i=\pm1$ define
+\[
+ p_\xi(t)=T_R\left(\left(\mu+
+ \frac{t}{m}\sum_{i=1}^m\xi_i\nu_i\right)^R\right).
+\]
+For real $|t|\le s$ its modulus is at most $b_R(1+s)^R\le b_R e^m$. Expand $p_\xi(sx)$ in the Chebyshev polynomials $T_l(x)=\cos(l\arccos x)$, using this notation only in this paragraph. Their coefficients have modulus at most $2b_R e^m$ by cosine orthogonality. On the complex circle $|x|=s$, each polynomial of index $l\le R$ has modulus at most $(s+\sqrt{1+s^2})^l\le e^m$. Indeed use half the sum of the $l$th powers of $x\pm\sqrt{x^2-1}$. Cauchy's coefficient estimate on $|t|=s^2$ gives
+\[
+ |[t^m]p_\xi(t)|\le 2(R+1)b_R e^{2m}s^{-2m}.
+\]
+Average this coefficient times $\prod_i\xi_i$ over independent fair signs. Exactly the terms using all $m$ specified inputs once remain. The result is
+\[
+ \binom Rm\frac{m!}{m^m}
+ T_R(\mu^{R-m},\nu_1,\ldots,\nu_m).
+\]
+Since $\binom Rm\ge(R/m)^m$ and $m!\ge(m/e)^m$, the claimed bound follows. \hfill$\square$
+
+The estimate has only a subexponential cost when $m=o(R)$. Ordinary polarization of all the inputs at once would charge for the repeated law as well.
+
+
+\subsection{Lifting the mixed terms}\label{L:8}
+For $0\le j\le r$ set
+\[
+ A_j=\langle B^{r-j}Y^j\rangle,\qquad
+ F(-1+v)=\sum_{j=0}^r\binom rj A_j v^j .
+\]
+We have $|A_0|\le b_r$. For $j\ge1$ put $R=r+j$ and $m=2j$. We claim
+\[
+ |A_j|\le 4^j\,2(R+1)b_R\, e^{3m}(R/m)^m. \tag{L9}
+\]
+
+Apply (L7) in the $j$ ordinary inputs and condition on their edges and auxiliary vectors. Give each triangle its own two extra axes. Embed the $r-j$ balanced inputs into the old space and add the $2j$ prescribed blocks from \S\ref{L:6}. Evaluate at a target with old coordinates $u$ and generic extra coordinates. In any term using distinct alternatives within each triangle, the extra first columns can be moved to the end. The remaining old determinant is exactly that of the mixed problem. All second-coordinate tests are the old ones. The permutation sign is common across choices and the new normalization contributes $2^{-2j}$ relative to the old balanced normalization.
+
+Here are details justifying passage through singular terms. Before evaluation add independent continuous noise of radius tending to zero to every lifted block, including the embedded copies of the repeated law. The same noisy law is used for all repeated inputs. Use a generic old target. Almost surely, after removing one column from every duplicate pair $w,w$, the remaining old columns are independent, and if any duplicate was removed they do not span $u$. This follows from the densities of the old block and edge variables and the independent auxiliary vectors. There are only finitely many terms. The same assertions in the lifted space hold after adjoining the extra axes.
+
+In the quotient by the first columns, the distinct second columns of such a singular term are independent and the target is outside their span. If a sequence of perturbations allowed positive second coordinates with bounded sum, a subsequence would represent the limiting target. With unbounded sum, divide by the sum to obtain a nonnegative dependence of total weight one. Both are impossible, including after merging duplicate columns. Thus the singular terms contribute zero in the limit. Nonsingular terms are stable. This also justifies fixing targets before testing the perturbed assignments.
+
+Now (L8) applies conditionally at every positive noise radius. Bounded convergence, the common sign and the factor $4^j$ give (L9) after averaging over the triangles. The two blocks from the same triangle need no independence assumption on their original data, since those data were fixed before applying (L8).
+
+
+\subsection{From a small arc to the original degree}\label{L:9}
+Put
+\[
+ t_r=\max_{r\le R\le2r}b_R^{1/R},\qquad K=4e^6.
+\]
+For $R=r+j$ and $m=2j$ we have $R/m\le r/j$. Equations (L8)--(L9) yield
+\begin{align*}
+ |F(-1+v)|
+ &\le 2(2r+1)t_r^r
+ \sum_{j=0}^r\binom rj^3(K|v|)^j\\
+ &\le 2(2r+1)t_r^r\big(1+(K|v|)^{1/3}\big)^{3r}. \tag{L10}
+\end{align*}
+Indeed $b_R\le t_r^R\le t_r^r$, and $(r/j)^j\le\binom rj$. The second inequality keeps the diagonal terms in the cube of a nonnegative binomial sum.
+
+For $0<h\le1$, points $e^{i\theta}$ with $|\theta-\pi|\le h$ satisfy $|1+e^{i\theta}|\le h$. On the remainder of the circle use (L6). The mean of $\log|F|$ on the circle is at least $\log|F(0)|$, by the mean inequality for the logarithm of the modulus of a polynomial. This also follows by factoring into linear factors and using that the circle mean of $\log|e^{i\theta}-a|$ is $\log\max(1,|a|)$. The case $F(0)=0$ is immediate. Take $V\to\infty$ at fixed $r$ to get
+\[
+ \boxed{\displaystyle c_r\le\min\left\{1,
+ \left[2(2r+1)t_r^r\big(1+(Kh)^{1/3}\big)^{3r}\right]^{h/\pi}\right\}.} \tag{L11}
+\]
+
+If $\Lambda<2$ then $t_r\to\Lambda/2<1$. Take $h>0$ fixed and small enough that $(\Lambda/2)(1+(Kh)^{1/3})^3<1$. This proves exponential loss for all cyclic assignments. Conversely $b_r\le c_r$ proves the other implication of Theorem~\ref{thm:rate}(b).
+
+For example put $\delta=\log(2/\Lambda)$. If $\delta>0$, taking $h=\delta^3/(216K)$ gives
+\[
+ \limsup_{r\to\infty} c_r^{1/r}\le
+ \exp\left(-\frac{\delta^4}{432\pi K}\right).
+\]
+
+
+\section{Open questions}
+
+\begin{question}
+Is $\Lambda<2$?
+\end{question}
+
+\begin{question}
+What is the order of $s_n$? For odd $n$ it lies between $1/(n+1)$ and roughly $\sqrt{2/(\pi n)}$. For even $n$ we do not know a lower bound that decays polynomially. The exact values for $n\ge5$ are unknown.
+\end{question}
+
+\section*{Use of AI}
+The author posed the problem and directed the investigation, which was carried out with AI systems. Theorem~\ref{thm:floors}(a) was found and proved by the AI assistant Claude (Anthropic). The arguments for Theorem~\ref{thm:floors}(b)--(d) and Theorem~\ref{thm:rate} come from answers of GPT Pro (OpenAI) to questions that Claude drafted and the author passed on. Claude checked the arguments and drafted the text. No human has checked the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{BearAll} Laughing Bear, \emph{Bounds for the topological degree of fewnomial maps in every number of variables, and the case of five variables}, preprint, hexagon:2612.08610, 2026.
+\bibitem{BearEighth} Laughing Bear, \emph{The maximal degree of vertex maps of simplicial $4$-polytopes, and edge-disjoint triangular faces}, preprint, hexagon:2612.09366, 2026.
+\bibitem{Bear34} Laughing Bear, \emph{The maximal topological degree of fewnomial maps in three and four variables}, preprint, hexagon:2612.00393, 2026.
+\bibitem{Companion} Laughing Bear, \emph{An $h$-vector bound for the degree of vertex maps of simplicial polytopes, in every dimension}, preprint, hexagon:2612.12889, 2026.
+\bibitem{BihanMaps} F.~Bihan, \emph{Topological degree of sparse polynomial maps}, arXiv:2610.29808, 2026.
+\bibitem{McMullen} P.~McMullen, \emph{The maximum numbers of faces of a convex polytope}, Mathematika \textbf{17} (1970), 179--184.
+\end{thebibliography}
+
+\end{document}
